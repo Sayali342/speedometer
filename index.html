@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main{
+            background-image: linear-gradient(rgb(0, 225, 255),white);
+            height: 100%;
+            width: 100%;
+           
+           background-repeat: no-repeat;
+        }
+        .con{
+            border-style: groove;
+            border-color: rgb(228, 101, 101);
+            height: 250px;
+            width: 1000px;
+            margin-left: 300px;
+            background-image: linear-gradient(red,yellow);
+            margin-top: 150px;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .p{
+            color: black;
+            font-size: larger;
+        }
+        .s{
+            color: chartreuse;
+            background-color: darkred;
+        }
+        .con1{
+            margin-top: -15px;
+        }
+    </style>
+</head>
+<body>
+    <body class="main">
+        <div class="con">
+            <form class="" id="speedCal" onsubmit="calculateSpeed(); return false">
+                <div class="con1">
+                    <label class="p" for="speed">Please enter the speed you would like to convert</label><br>
+                    <input type="number" name="speed" id="speed">
+                    <select name="velocity_type" id="velocity_type">
+                        <option value="sel">--select--</option>
+                        <option value="kmph">Km Per Hour</option>
+                        <option value="mps">Meter Per sec</option>
+                        
+                    </select><br>
+                    <input type="submit" name="speed" class="s">
+                    <span id="resultContainer"></span>
+                </div>
+            </form>
+            <script>
+                const calculateSpeed = () => {
+                    const numberVelo = document.getElementById('speed').value;
+                    const veloSelected = document.getElementById('velocity_type');
+                    const valueVelo = veloSelected.options[veloSelected.selectedIndex].value;
+                    
+                    const kmtom = (kmph) => {
+                        let meterpersec = Math.round(kmph * 1000 / 3600);
+                        return meterpersec;
+                    }
+    
+                    const mtokm = (mps) => {
+                        let kmperhour = Math.round(mps * 3600 / 1000);
+                        return kmperhour;
+                    }
+    
+                    let result;
+    
+                    if (valueVelo == 'kmph') {
+                        result = kmtom(numberVelo);
+                        document.getElementById('resultContainer').innerHTML = `=${result} Meter per sec`;
+                    } else if (valueVelo == 'mps') {
+                        result = mtokm(numberVelo);
+                        document.getElementById('resultContainer').innerHTML = `=${result} km per hour`;
+                    } 
+    
+                }//14-12 more speed converter pae
+           
+   </script>
+</body>
+</html>
